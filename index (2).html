@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>RR Assistência Técnica | Diagnóstico Rápido</title>
+    
+    <!-- PWA Meta Tags para instalar como app -->
+    <meta name="theme-color" content="#0a0f2c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="RR Assistência">
+    <link rel="manifest" href="data:application/manifest+json,{
+        \"name\": \"RR Assistência Técnica\",
+        \"short_name\": \"RR Técnica\",
+        \"start_url\": \".\",
+        \"display\": \"standalone\",
+        \"background_color\": \"#0a0f2c\",
+        \"theme_color\": \"#00d4ff\",
+        \"icons\": [{
+            \"src\": \"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%2300d4ff'/%3E%3Ctext x='50' y='70' font-size='50' text-anchor='middle' fill='%23000'%3ERR%3C/text%3E%3C/svg%3E\",
+            \"sizes\": \"any\",
+            \"type\": \"image/svg+xml\"
+        }]
+    }">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            background: radial-gradient(circle at 10% 20%, #050814, #000000);
+            color: #eef5ff;
+            text-align: center;
+            min-height: 100vh;
+            scroll-behavior: smooth;
+        }
+
+        /* Glassmorphism + efeito neon */
+        .container {
+            max-width: 550px;
+            margin: 0 auto;
+            padding: 20px 18px 90px 18px;
+        }
+
+        .logo {
+            font-size: 32px;
+            font-weight: 800;
+            margin-top: 10px;
+            background: linear-gradient(135deg, #00d4ff, #0088ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 12px rgba(0,212,255,0.3);
+            letter-spacing: -0.5px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(0,212,255,0.12);
+            backdrop-filter: blur(4px);
+            padding: 6px 14px;
+            border-radius: 40px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 0.5px solid rgba(0,212,255,0.4);
+            margin-top: 8px;
+        }
+
+        .subtitulo {
+            font-size: 15px;
+            margin: 12px 0 10px 0;
+            opacity: 0.85;
+            font-weight: 400;
+        }
+
+        .card {
+            background: rgba(10, 20, 40, 0.65);
+            backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 26px 20px;
+            margin: 20px 0;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,212,255,0.15);
+            transition: transform 0.2s ease;
+            border: 1px solid rgba(0,212,255,0.2);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 24px 40px -14px black;
+        }
+
+        h3 {
+            font-weight: 600;
+            font-size: 22px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: -0.3px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .input-group label {
+            font-size: 13px;
+            font-weight: 500;
+            display: block;
+            margin-bottom: 6px;
+            color: #bbd9ff;
+            letter-spacing: 0.3px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 0;
+            border-radius: 28px;
+            border: 1.5px solid rgba(0,212,255,0.2);
+            background: #0c1126e6;
+            color: white;
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.2s;
+            outline: none;
+            backdrop-filter: blur(4px);
+        }
+
+        input:focus, textarea:focus {
+            border-color: #00d4ff;
+            box-shadow: 0 0 0 3px rgba(0,212,255,0.2);
+            background: #080e22;
+        }
+
+        textarea {
+            border-radius: 24px;
+            resize: vertical;
+        }
+
+        .file-row {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin: 15px 0;
+        }
+
+        .file-label {
+            flex: 1;
+            background: #0f162eb3;
+            border-radius: 44px;
+            padding: 10px 12px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px dashed #00d4ff70;
+            cursor: pointer;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .file-label:hover {
+            background: #00d4ff20;
+            border-color: #00d4ff;
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        .file-name {
+            font-size: 11px;
+            color: #aac9ff;
+            margin-top: 6px;
+            display: block;
+            text-align: left;
+            word-break: break-all;
+        }
+
+        button {
+            background: linear-gradient(95deg, #00a6ff, #003cff);
+            border: none;
+            padding: 16px 20px;
+            width: 100%;
+            border-radius: 48px;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 22px;
+            color: white;
+            transition: all 0.2s;
+            box-shadow: 0 8px 20px rgba(0,60,255,0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        button:hover {
+            transform: scale(0.98);
+            background: linear-gradient(95deg, #0088ff, #0028cc);
+            box-shadow: 0 4px 12px rgba(0,100,255,0.5);
+        }
+
+        .whatsapp {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #1f2b3c;
+            backdrop-filter: blur(12px);
+            padding: 14px 28px;
+            border-radius: 60px;
+            font-size: 17px;
+            font-weight: bold;
+            text-decoration: none;
+            color: white;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.5);
+            border: 1px solid rgba(0,212,255,0.5);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            z-index: 100;
+            transition: 0.2s;
+            background: #0c142eb3;
+        }
+
+        .whatsapp:hover {
+            background: #00d4ff22;
+            border-color: #00d4ff;
+            backdrop-filter: blur(16px);
+        }
+
+        .footer {
+            margin-top: 35px;
+            font-size: 12px;
+            opacity: 0.7;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        /* App Install Banner personalizado */
+        .install-banner {
+            background: #0a102fe0;
+            backdrop-filter: blur(20px);
+            border-radius: 28px;
+            padding: 12px 18px;
+            margin: 10px 0 0 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            border: 1px solid #00d4ff60;
+            box-shadow: 0 6px 14px black;
+        }
+
+        .install-text {
+            font-size: 13px;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .install-btn {
+            background: #00d4ff;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #000;
+            font-weight: bold;
+            font-size: 13px;
+            cursor: pointer;
+            width: auto;
+            margin: 0;
+            box-shadow: none;
+        }
+
+        .install-btn:hover {
+            background: #00ffff;
+            transform: scale(1);
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #00d4ffdd;
+            color: #000;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 14px;
+            z-index: 200;
+            backdrop-filter: blur(8px);
+            pointer-events: none;
+            transition: 0.2s;
+            opacity: 0;
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                padding: 15px 16px 90px;
+            }
+            .logo {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="logo">⚡ RR Assistência Técnica</div>
+    <div class="badge">🔧 Máquinas de Lavar | Secadoras | 24h</div>
+    <div class="subtitulo">📍 Rio de Janeiro • Diagnóstico express com WhatsApp</div>
+
+    <!-- Banner de instalação de aplicativo (PWA) -->
+    <div id="installContainer" class="install-banner" style="display: none;">
+        <div class="install-text">
+            📲 <span>Instale o App RR para atendimento mais rápido</span>
+        </div>
+        <button id="installAppBtn" class="install-btn">Instalar Agora</button>
+    </div>
+
+    <div class="card">
+        <h3>📱 Diagnóstico Inteligente</h3>
+
+        <div class="input-group">
+            <label>👤 Seu nome completo</label>
+            <input type="text" id="nome" placeholder="Ex: Ricardo Silva" autocomplete="name">
+        </div>
+
+        <div class="input-group">
+            <label>🧺 Modelo da máquina</label>
+            <input type="text" id="modelo" placeholder="Ex: Brastemp 15kg, Electrolux LAC12">
+        </div>
+
+        <div class="input-group">
+            <label>⚠️ Descreva o problema</label>
+            <textarea id="problema" rows="4" placeholder="Ex: não centrifuga, barulho, vazamento, painel apagado..."></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>📎 Anexar foto ou vídeo (opcional)</label>
+            <div class="file-row">
+                <label class="file-label" id="photoLabel">📸 Foto
+                    <input type="file" id="photoInput" accept="image/*">
+                </label>
+                <label class="file-label" id="videoLabel">🎥 Vídeo
+                    <input type="file" id="videoInput" accept="video/*">
+                </label>
+            </div>
+            <div id="photoName" class="file-name"></div>
+            <div id="videoName" class="file-name"></div>
+        </div>
+
+        <button id="sendDiagnosticBtn">
+            🚀 Enviar Diagnóstico via WhatsApp
+        </button>
+    </div>
+
+    <div class="footer">
+        <span>🔒 Diagnóstico seguro</span>
+        <span>⚡ Resposta em minutos</span>
+        <span>👨‍🔧 Técnico especialista</span>
+    </div>
+</div>
+
+<!-- Botão WhatsApp flutuante -->
+<a class="whatsapp" id="zapFloatBtn" target="_blank">
+    💬 Falar com técnico
+</a>
+
+<div id="toastMsg" class="toast-msg">✨</div>
+
+<script>
+    // ========== PWA: Instalação do App ==========
+    let deferredPrompt = null;
+    const installContainer = document.getElementById('installContainer');
+    const installBtn = document.getElementById('installAppBtn');
+
+    // Detecta se o navegador suporta beforeinstallprompt (PWA)
+    window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        installContainer.style.display = 'flex';
+        console.log("PWA: Prompt de instalação disponível");
+    });
+
+    // Função de instalação
+    if (installBtn) {
+        installBtn.addEventListener('click', async () => {
+            if (deferredPrompt) {
+                deferredPrompt.prompt();
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    showToast('✅ App instalado com sucesso!');
+                    installContainer.style.display = 'none';
+                } else {
+                    showToast('ℹ️ Você pode instalar depois pelo navegador');
+                }
+                deferredPrompt = null;
+            } else {
+                // Fallback: instruções para iOS ou navegadores sem suporte a prompt
+                showToast('📲 Para instalar: toque em "Compartilhar" → "Adicionar à Tela de Início"');
+            }
+        });
+    }
+
+    // Função para esconder banner caso já esteja instalado (opcional)
+    window.addEventListener('appinstalled', () => {
+        installContainer.style.display = 'none';
+        deferredPrompt = null;
+        showToast('🎉 RR Assistência agora é um app!');
+    });
+
+    // ========== Lógica de anexos + preview de nomes ==========
+    const photoInput = document.getElementById('photoInput');
+    const videoInput = document.getElementById('videoInput');
+    const photoNameSpan = document.getElementById('photoName');
+    const videoNameSpan = document.getElementById('videoName');
+    
+    // Objetos para armazenar os arquivos (serão convertidos para base64 caso haja necessidade, mas no formato WA enviamos somente mensagem com texto)
+    // Como o WhatsApp Web / WA.me não aceita envio automático de arquivo via link, vamos gerar uma mensagem elegante 
+    // informando que o cliente anexou mídia e pedir para enviar manualmente ou armazenaremos base64 para mostrar?
+    // Melhor prática: no envio, se arquivos forem selecionados, gerar um texto avisando + sugerir enviar após contato.
+    // Para melhor experiência, o técnico saberá dos anexos e poderá solicitar depois.
+    
+    let selectedPhotoFile = null;
+    let selectedVideoFile = null;
+    
+    photoInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            selectedPhotoFile = e.target.files[0];
+            photoNameSpan.innerText = `📷 Foto: ${selectedPhotoFile.name}`;
+        } else {
+            selectedPhotoFile = null;
+            photoNameSpan.innerText = '';
+        }
+    });
+    
+    videoInput.addEventListener('change', (e) => {
+        if (e.target.files.length > 0) {
+            selectedVideoFile = e.target.files[0];
+            videoNameSpan.innerText = `🎬 Vídeo: ${selectedVideoFile.name}`;
+        } else {
+            selectedVideoFile = null;
+            videoNameSpan.innerText = '';
+        }
+    });
+    
+    // Helper: mostrar toast
+    function showToast(msg, duration = 3000) {
+        const toast = document.getElementById('toastMsg');
+        toast.innerText = msg;
+        toast.style.opacity = '1';
+        toast.style.transition = 'opacity 0.2s';
+        setTimeout(() => {
+            toast.style.opacity = '0';
+        }, duration);
+    }
+    
+    // Função principal de envio via WhatsApp (texto inteligente + aviso de anexos)
+    function enviarWhats() {
+        let nome = document.getElementById('nome').value.trim();
+        let modelo = document.getElementById('modelo').value.trim();
+        let problema = document.getElementById('problema').value.trim();
+        
+        if (!nome) {
+            showToast('❌ Por favor, informe seu nome');
+            document.getElementById('nome').focus();
+            return false;
+        }
+        if (!modelo) {
+            showToast('⚠️ Digite o modelo da máquina para diagnóstico');
+            document.getElementById('modelo').focus();
+            return false;
+        }
+        if (!problema) {
+            showToast('📝 Descreva o problema técnico');
+            document.getElementById('problema').focus();
+            return false;
+        }
+        
+        let mensagemBase = `🛠️ *RR ASSISTÊNCIA TÉCNICA* 🛠️\n\n👤 *Cliente:* ${nome}\n🔧 *Modelo da máquina:* ${modelo}\n⚠️ *Relato:* ${problema}\n`;
+        
+        // Anexos detectados
+        let anexosInfo = "";
+        if (selectedPhotoFile) {
+            anexosInfo += `\n📸 *Foto anexada:* ${selectedPhotoFile.name} (aguardando envio no chat)`;
+        }
+        if (selectedVideoFile) {
+            anexosInfo += `\n🎥 *Vídeo anexado:* ${selectedVideoFile.name} (aguardando envio no chat)`;
+        }
+        
+        if (anexosInfo) {
+            mensagemBase += `\n📎 *Arquivos anexados no formulário:*${anexosInfo}\n\n💡 *Dica:* Após enviar esta mensagem, você pode me encaminhar os arquivos diretamente aqui no WhatsApp para agilizar o diagnóstico!`;
+        } else {
+            mensagemBase += `\n📌 *Sem anexos.* Envie fotos/vídeos se precisar de análise visual.`;
+        }
+        
+        mensagemBase += `\n\n⏱️ *Atendimento rápido RJ* | Agradecemos o contato!`;
+        
+        // Número do WhatsApp técnico
+        let numero = "5521964848213";   // Número original
+        let url = `https://wa.me/${numero}?text=${encodeURIComponent(mensagemBase)}`;
+        
+        // Abrir nova guia do WhatsApp
+        window.open(url, '_blank');
+        showToast('📨 Redirecionando para o WhatsApp...');
+        
+        // Pequeno reset de anexos opcional? não resetar por padrão, mas pode manter
+        return true;
+    }
+    
+    // Botão de diagnóstico dispara a função
+    const sendBtn = document.getElementById('sendDiagnosticBtn');
+    sendBtn.addEventListener('click', (e) => {
+        e.preventDefault();
+        enviarWhats();
+    });
+    
+    // Atualizar o link do botão flutuante WhatsApp com o mesmo número + mensagem padrão opcional
+    const zapFloat = document.getElementById('zapFloatBtn');
+    const defaultNumber = "5521964848213";
+    zapFloat.href = `https://wa.me/${defaultNumber}?text=Olá! Gostaria de assistência técnica para minha máquina de lavar.`;
+    
+    // Ao clicar no botão flutuante, também podemos mostrar toast
+    zapFloat.addEventListener('click', (e) => {
+        // apenas navega, sem interferência, mas garantimos a mensagem padrão acima
+        showToast('📱 Abrindo conversa com especialista');
+    });
+    
+    // ========== PEQUENO TOQUE MODERNO: ENTER SUBMIT NOS CAMPOS ==========
+    const inputs = ['nome', 'modelo', 'problema'];
+    inputs.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (id === 'problema') {
+                        enviarWhats();
+                    } else {
+                        // foca no próximo campo
+                        if (id === 'nome') document.getElementById('modelo').focus();
+                        if (id === 'modelo') document.getElementById('problema').focus();
+                    }
+                }
+            });
+        }
+    });
+    
+    // Adicionar efeito de carregamento visual nos anexos ao clicar nos labels
+    document.querySelectorAll('.file-label').forEach(label => {
+        label.addEventListener('click', () => {
+            // apenas visual
+        });
+    });
+    
+    // Simular opção de "abrir como app" por meio de detecção se já está instalado?
+    // Caso o usuário já tenha instalado, não mostrar banner, mas a lógica de beforeinstallprompt
+    // caso já esteja em modo standalone (pwa), o banner não aparece automaticamente pelo evento.
+    if (window.matchMedia('(display-mode: standalone)').matches) {
+        installContainer.style.display = 'none';
+    }
+    
+    // Para garantir compatibilidade de ícone e touch, adicionamos um favicon simbólico
+    const linkFavicon = document.createElement('link');
+    linkFavicon.rel = 'icon';
+    linkFavicon.href = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"%3E%3Crect width="100" height="100" fill="%2300d4ff"/%3E%3Ctext x="50" y="70" font-size="55" text-anchor="middle" fill="%23000" font-weight="bold"%3ERR%3C/text%3E%3C/svg%3E';
+    document.head.appendChild(linkFavicon);
+    
+    // Adicionar efeito de animação ao carregar (scroll reveal suave)
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+        card.style.opacity = '0';
+        card.style.transform = 'translateY(12px)';
+        setTimeout(() => {
+            card.style.transition = 'opacity 0.5s ease, transform 0.4s ease';
+            card.style.opacity = '1';
+            card.style.transform = 'translateY(0)';
+        }, 100);
+    });
+    
+    // config automática do ano e pequeno copyright
+    const footer = document.querySelector('.footer');
+    if (footer && !footer.innerHTML.includes('©')) {
+        const year = new Date().getFullYear();
+        const copySpan = document.createElement('span');
+        copySpan.innerText = `© ${year} RR Técnica`;
+        footer.appendChild(copySpan);
+    }
+    
+    // Micromodal para mostrar se navegador não suportar? não necessário
+    console.log("✅ RR Assistência Técnica - Sistema moderno ativo");
+    
+    // (Extra) Para desktops: mostrar mensagem "instale nosso app" se beforeinstallprompt não disparar após 5s?
+    setTimeout(() => {
+        if (!deferredPrompt && !window.matchMedia('(display-mode: standalone)').matches && installContainer.style.display !== 'flex') {
+            // Mostrar de forma não intrusiva mas apenas sugestão menor - exibimos um toast diferente? Melhor não poluir.
+            // mas podemos dar uma dica no console apenas.
+            const hint = document.createElement('div');
+            // Não adicionamos mais, apenas mantemos qualidade.
+        }
+    }, 4000);
+    
+    // Comportamento adicional: se arrastar arquivo sobre área? aumento de robustez (opcional)
+    window.addEventListener('dragover', (e) => e.preventDefault());
+    window.addEventListener('drop', (e) => e.preventDefault());
+</script>
+
+</body>
+</html>
